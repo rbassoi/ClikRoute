@@ -12,7 +12,14 @@ import {
   WifiOff,
 } from "lucide-react";
 import { api } from "@/lib/api";
-import { formatCurrency, formatDateTime, formatNumber, percentChange } from "@/lib/format";
+import {
+  formatCompactCurrency,
+  formatCompactNumber,
+  formatCurrency,
+  formatDateTime,
+  formatNumber,
+  percentChange,
+} from "@/lib/format";
 import { useMarginUpdates } from "@/lib/realtime";
 import { MarginSummary, PaginatedCalls } from "@/lib/types";
 import { StatCard } from "@/components/charts/StatCard";
@@ -92,31 +99,31 @@ export default function DashboardPage() {
           <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-6">
             <StatCard
               label="Chamadas"
-              value={formatNumber(summary.total_calls, 0)}
+              value={formatCompactNumber(summary.total_calls)}
               icon={Phone}
               trend={yesterday ? percentChange(summary.total_calls, yesterday.total_calls) : undefined}
             />
             <StatCard
               label="Minutos"
-              value={formatNumber(summary.total_minutes)}
+              value={formatCompactNumber(summary.total_minutes)}
               icon={Clock}
               trend={yesterday ? percentChange(summary.total_minutes, yesterday.total_minutes) : undefined}
             />
             <StatCard
               label="Receita bruta"
-              value={formatCurrency(summary.gross_revenue)}
+              value={formatCompactCurrency(summary.gross_revenue)}
               icon={DollarSign}
               trend={yesterday ? percentChange(summary.gross_revenue, yesterday.gross_revenue) : undefined}
             />
             <StatCard
               label="Custo total"
-              value={formatCurrency(summary.total_cost)}
+              value={formatCompactCurrency(summary.total_cost)}
               icon={Wallet}
               trend={yesterday ? percentChange(summary.total_cost, yesterday.total_cost) : undefined}
             />
             <StatCard
               label="Lucro líquido"
-              value={formatCurrency(summary.net_profit)}
+              value={formatCompactCurrency(summary.net_profit)}
               icon={TrendingUpIcon}
               tone={summary.net_profit >= 0 ? "positive" : "negative"}
               trend={yesterday ? percentChange(summary.net_profit, yesterday.net_profit) : undefined}

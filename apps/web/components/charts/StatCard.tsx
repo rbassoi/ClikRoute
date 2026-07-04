@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import { Minus, TrendingDown, TrendingUp } from "lucide-react";
+import { formatCompactPercent } from "@/lib/format";
 
 export function StatCard({
   label,
@@ -50,12 +51,14 @@ export function StatCard({
           </span>
         )}
       </div>
-      <p className={`font-display tabular relative mt-2.5 text-xl font-bold tracking-tight sm:text-2xl ${toneClass}`}>
+      <p
+        className={`font-display tabular relative mt-2.5 break-words text-xl font-bold tracking-tight sm:text-2xl ${toneClass}`}
+      >
         {value}
       </p>
       {trend !== undefined && (
         <p
-          className={`relative mt-2 inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-xs font-medium ${
+          className={`relative mt-2 flex w-fit max-w-full items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-medium ${
             trend > 0
               ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400"
               : trend < 0
@@ -64,14 +67,13 @@ export function StatCard({
           }`}
         >
           {trend > 0 ? (
-            <TrendingUp className="h-3.5 w-3.5" />
+            <TrendingUp className="h-3.5 w-3.5 shrink-0" />
           ) : trend < 0 ? (
-            <TrendingDown className="h-3.5 w-3.5" />
+            <TrendingDown className="h-3.5 w-3.5 shrink-0" />
           ) : (
-            <Minus className="h-3.5 w-3.5" />
+            <Minus className="h-3.5 w-3.5 shrink-0" />
           )}
-          {trend > 0 ? "+" : ""}
-          {trend.toFixed(1)}% vs. ontem
+          <span>{formatCompactPercent(trend)} vs. ontem</span>
         </p>
       )}
     </div>

@@ -15,6 +15,32 @@ export function formatNumber(value: number, digits = 1): string {
   return new Intl.NumberFormat("pt-BR", { maximumFractionDigits: digits }).format(value);
 }
 
+/** Abrevia com unidade (k/M/B) em vez de truncar visualmente -- usado em KPIs de cards que
+ * precisam caber num espaco fixo mesmo com volumes bem grandes (ex: milhoes de chamadas). */
+export function formatCompactNumber(value: number): string {
+  const abs = Math.abs(value);
+  if (abs >= 1_000_000_000) return `${formatNumber(value / 1_000_000_000, 1)}B`;
+  if (abs >= 1_000_000) return `${formatNumber(value / 1_000_000, 1)}M`;
+  return formatNumber(value, 1);
+}
+
+export function formatCompactCurrency(value: number): string {
+  const abs = Math.abs(value);
+  if (abs >= 1_000_000_000) return `R$ ${formatNumber(value / 1_000_000_000, 1)}B`;
+  if (abs >= 1_000_000) return `R$ ${formatNumber(value / 1_000_000, 1)}M`;
+  return formatCurrency(value);
+}
+
+/** Mesma ideia para percentuais que explodem quando a base de comparacao (ex: "ontem") era
+ * perto de zero -- em vez de "+251150.0%", mostra "+251,2k%". */
+export function formatCompactPercent(value: number): string {
+  const abs = Math.abs(value);
+  const sign = value > 0 ? "+" : "";
+  if (abs >= 1_000_000) return `${sign}${formatNumber(value / 1_000_000, 1)}M%`;
+  if (abs >= 1_000) return `${sign}${formatNumber(value / 1_000, 1)}k%`;
+  return `${sign}${value.toFixed(1)}%`;
+}
+
 export function formatDateTime(iso: string): string {
   return new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" }).format(
     new Date(iso)

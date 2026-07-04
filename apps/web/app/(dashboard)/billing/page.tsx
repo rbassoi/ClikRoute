@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { AlertTriangle, Plus, Users, Wallet } from "lucide-react";
 import { api } from "@/lib/api";
-import { formatCurrency, formatCurrencyIn } from "@/lib/format";
+import { formatCompactCurrency, formatCurrency, formatCurrencyIn } from "@/lib/format";
 import { Account, CarrierBilling } from "@/lib/types";
 import { StatCard } from "@/components/charts/StatCard";
 
@@ -83,8 +83,8 @@ export default function BillingPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <StatCard label="A receber (contas)" value={formatCurrency(totalReceivable)} icon={Users} tone="positive" />
-        <StatCard label="A pagar (operadoras)" value={formatCurrency(totalPayable)} icon={Wallet} tone="negative" />
+        <StatCard label="A receber (contas)" value={formatCompactCurrency(totalReceivable)} icon={Users} tone="positive" />
+        <StatCard label="A pagar (operadoras)" value={formatCompactCurrency(totalPayable)} icon={Wallet} tone="negative" />
         <StatCard
           label="Acima do limite"
           value={String(overLimitCount)}
