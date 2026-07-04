@@ -1,0 +1,4 @@
+prefix,rate_per_minute,billing_increment
+11,0.08,60/6
+1198,0.15,60/6
+21,0.09,60/6

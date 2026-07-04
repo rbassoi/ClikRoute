@@ -1,0 +1,24 @@
+<configuration name="json_cdr.conf" description="JSON CDR">
+  <settings>
+    <!-- mod_json_cdr nao envia headers HTTP customizados E sempre acrescenta "?uuid=<call-uuid>"
+         a URL configurada usando "?" (nao "&"); por isso o token vai no PATH, nao em query
+         string (evita "...?token=X?uuid=Y" sendo interpretado como um unico valor de token). -->
+    <param name="url" value="http://api:8000/integrations/freeswitch/cdr/change-me-webhook-secret"/>
+
+    <!-- encode-values=false -> corpo = JSON cru com Content-Type: application/json
+         (essencial para o schema Pydantic tolerante do endpoint). -->
+    <param name="encode-values" value="false"/>
+
+    <!-- So o a-leg: evita CDR duplicado no teste via loopback (que gera 2 legs). -->
+    <param name="log-b-leg" value="false"/>
+
+    <param name="retries" value="2"/>
+    <param name="delay" value="5000"/>
+    <param name="disable-100-continue" value="true"/>
+
+    <!-- Grava tambem em arquivo: util para inspecionar a estrutura real do JSON durante debug,
+         mesmo se o POST falhar. -->
+    <param name="log-dir" value="/var/log/freeswitch/json_cdr"/>
+    <param name="err-log-dir" value="/var/log/freeswitch/json_cdr/errors"/>
+  </settings>
+</configuration>

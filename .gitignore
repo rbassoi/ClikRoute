@@ -1,0 +1,20 @@
+# Env files (segredos locais)
+.env
+.env.local
+!.env.example
+
+# Python
+apps/api/.venv/
+apps/api/__pycache__/
+apps/api/**/__pycache__/
+apps/api/.pytest_cache/
+*.pyc
+
+# Node / Next.js
+apps/web/node_modules/
+apps/web/.next/
+apps/web/npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,6 @@
+call_id,account_id,carrier_tech_identifier,destination_number,was_ported,original_carrier,current_carrier,duration_seconds
+CALL001,aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa,trunk_claro_sp,1198777777,False,,,66
+CALL002,aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa,trunk_claro_sp,21987654321,False,,,60
+CALL003,aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa,trunk_claro_sp,11912345678,True,Vivo,Claro,60
+CALL004,aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa,trunk_claro_sp,1198888888,False,,,61
+CALL005,aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa,trunk_claro_sp,21911112222,False,,,120

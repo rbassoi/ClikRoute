@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Contexto dedicado para o teste de integracao ClikRoute; isolado do contexto "default"
+     vanilla, que ja tem extensoes de demo (tod_example, holiday_example, etc.) com
+     continue="true" que capturam qualquer chamada antes de alcancar uma extensao customizada
+     dentro de dialplan/default/*.xml. -->
+<include>
+  <context name="clikroute">
+    <extension name="clikroute_cdr_test">
+      <condition field="destination_number" expression="^9000$">
+        <!-- Variaveis de dominio que o FreeSWITCH nao conhece nativamente (account_id do nosso
+             sistema, identificador da operadora); prefixo "clikroute_" para nao colidir com
+             nenhuma variavel interna, e aparecerem sem ambiguidade em `variables` no CDR final. -->
+        <action application="set" data="clikroute_account_id=aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"/>
+        <action application="set" data="clikroute_carrier_tech_identifier=trunk_test_freeswitch"/>
+        <action application="set" data="clikroute_destination_number=5511999999999"/>
+        <action application="answer"/>
+        <!-- 2s de tom sintetico garantem billsec > 0 (senao a margem calcularia 0 minutos) -->
+        <action application="playback" data="tone_stream://%(2000,0,440)"/>
+        <action application="hangup" data="NORMAL_CLEARING"/>
+      </condition>
+    </extension>
+  </context>
+</include>
